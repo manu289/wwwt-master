@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stage("Checkout") {
+        pull source code
+    }
+
+    stage("Build") {
+        docker build image with commit tag
+    }
+
+    stage("Test") {
+        run basic container tests
+    }
+
+    stage("Push") {
+        push image to registry
+    }
+
+    stage("Deploy") {
+        helm upgrade deployment with new image
+    }
+}
